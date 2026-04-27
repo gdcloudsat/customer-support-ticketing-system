@@ -28,7 +28,7 @@ public class TicketController {
 
     @PostMapping
     @PreAuthorize("hasRole('CUSTOMER')")
-    public ResponseEntity<TicketResponse> createTicket(@RequestBody TicketRequest request) {
+    public ResponseEntity<TicketResponse> createTicket(@jakarta.validation.Valid @RequestBody TicketRequest request) {
         return ResponseEntity.ok(ticketService.createTicket(request));
     }
 
@@ -49,7 +49,7 @@ public class TicketController {
     @PostMapping("/{id}/comments")
     public ResponseEntity<CommentResponse> addComment(
             @PathVariable Long id,
-            @RequestBody CommentRequest request
+            @jakarta.validation.Valid @RequestBody CommentRequest request
     ) {
         return ResponseEntity.ok(ticketService.addComment(id, request));
     }
