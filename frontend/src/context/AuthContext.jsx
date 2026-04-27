@@ -17,8 +17,9 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     const response = await api.post('/auth/authenticate', { email, password });
-    const { token, ...userData } = response.data;
+    const { token, refreshToken, ...userData } = response.data;
     localStorage.setItem('token', token);
+    localStorage.setItem('refreshToken', refreshToken);
     localStorage.setItem('user', JSON.stringify(userData));
     setUser(userData);
     return userData;
@@ -26,8 +27,9 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (fullName, email, password, role) => {
     const response = await api.post('/auth/register', { fullName, email, password, role });
-    const { token, ...userData } = response.data;
+    const { token, refreshToken, ...userData } = response.data;
     localStorage.setItem('token', token);
+    localStorage.setItem('refreshToken', refreshToken);
     localStorage.setItem('user', JSON.stringify(userData));
     setUser(userData);
     return userData;
@@ -35,6 +37,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = () => {
     localStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
     localStorage.removeItem('user');
     setUser(null);
   };
